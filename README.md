@@ -159,6 +159,7 @@ action_result.status | string | | success failure |
 action_result.message | string | | |
 action_result.parameter.asn | string | `asn` | |
 action_result.data.\*.asn | string | `asn` | AS7922 |
+action_result.data.\*.status | string | | success |
 action_result.data.\*.name | string | | Comcast Cable Communications, LLC |
 action_result.data.\*.domain | string | `domain` | comcast.net |
 action_result.data.\*.registry | string | | arin |

@@ -59,6 +59,24 @@ def test_lookup_asn_returns_asn_details(monkeypatch, soar, asset) -> None:
     assert output.prefixes6[0].netblock == "2001:4860::/32"
 
 
+def test_lookup_asn_sets_status_for_the_table_column(monkeypatch, soar, asset) -> None:
+    _fake_ipinfo(monkeypatch, SAMPLE_ASN_RESPONSE)
+
+    output = lookup_asn(LookupAsnParams(asn="AS15169"), soar, asset)
+
+    assert output.status == "success"
+
+
+def test_lookup_asn_status_is_not_overwritten_by_ipinfo(
+    monkeypatch, soar, asset
+) -> None:
+    _fake_ipinfo(monkeypatch, {**SAMPLE_ASN_RESPONSE, "status": "ALLOCATION"})
+
+    output = lookup_asn(LookupAsnParams(asn="AS15169"), soar, asset)
+
+    assert output.status == "success"
+
+
 def test_lookup_asn_sets_summary(monkeypatch, soar, asset) -> None:
     _fake_ipinfo(monkeypatch, SAMPLE_ASN_RESPONSE)
 

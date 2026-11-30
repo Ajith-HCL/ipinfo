@@ -51,8 +51,11 @@ class Prefixes6Output(IpinfoOutput):
 
 class LookupAsnOutput(IpinfoOutput):
     # Field order sets the widget table column order, matching legacy:
-    # ASN, Name, Domain, Registry, Country
+    # ASN, Status, Name, Domain, Registry, Country
     asn: str | None = OutputField(cef_types=["asn"], example_values=["AS7922"])
+    # Legacy's table had a Status column from the action result; SDK tables only
+    # show output fields, so keep it as a field. A failed run returns no row.
+    status: str | None = OutputField(example_values=["success"], column_name="Status")
     name: str | None = OutputField(
         example_values=["Comcast Cable Communications, LLC"], column_name="Name"
     )
@@ -86,4 +89,6 @@ def lookup_asn(
         LookupAsnSummary(name=response.get("name"), num_ips=response.get("num_ips"))
     )
 
-    return LookupAsnOutput(**response)
+    # Drop any "status" key from ipinfo so it can't overwrite the Status column value
+    response.pop("status", None)
+    return LookupAsnOutput(status="success", **response)
